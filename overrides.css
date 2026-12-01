@@ -1,0 +1,15 @@
+.quality-options { flex-wrap: wrap; }
+
+.local-badge {
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: #119b55;
+  background: #e9f8ef;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+body.dark .local-badge {
+  color: #70e5a1;
+  background: #123a2b;
+}
