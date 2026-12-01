@@ -21,6 +21,16 @@ function titleFromUrl(url) {
   catch { return 'Nova transferência'; }
 }
 
+function requestLocalDownload(url, title) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${title.replace(/[^a-z0-9]/gi, '-').toLowerCase() || 'video'}`;
+  link.rel = 'noopener';
+  document.body.append(link);
+  link.click();
+  link.remove();
+}
+
 document.querySelector('#downloadForm').addEventListener('submit', event => {
   event.preventDefault();
   const url = document.querySelector('#videoUrl').value;
@@ -37,7 +47,12 @@ document.querySelector('#downloadForm').addEventListener('submit', event => {
   const timer = setInterval(() => {
     progress += 20;
     progressText.textContent = progress < 100 ? `${progress}% · A transferir` : 'Concluído · Guardado na biblioteca';
-    if (progress >= 100) { clearInterval(timer); card.querySelector('.media-meta').textContent = `VÍDEO · ${quality.toUpperCase()}`; showToast('Transferência concluída.'); }
+    if (progress >= 100) {
+      clearInterval(timer);
+      card.querySelector('.media-meta').textContent = `VÍDEO · ${quality.toUpperCase()}`;
+      requestLocalDownload(url, titleFromUrl(url));
+      showToast('Transferência concluída — o navegador vai guardá-la localmente.');
+    }
   }, 650);
 });
 
