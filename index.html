@@ -7,6 +7,7 @@
     <title>VideoVault — Transferências autorizadas</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="overrides.css" />
+    <link rel="stylesheet" href="liquid.css" />
   </head>
   <body>
     <main class="app-shell">
@@ -19,6 +20,7 @@
         </nav>
         <button id="themeToggle" class="icon-button" aria-label="Alternar tema">◐</button>
       </header>
+
       <section id="home" class="view active hero">
         <div class="hero-copy">
           <p class="eyebrow">O seu arquivo, no seu ritmo</p>
@@ -45,6 +47,7 @@
           <p class="form-hint">Ao continuar, confirma que tem os direitos necessários.</p>
         </div>
       </section>
+
       <section id="library" class="view content-view">
         <div class="section-heading"><div><p class="eyebrow">A SUA COLEÇÃO</p><h1>Biblioteca</h1></div><button id="clearCompleted" class="quiet-button">Limpar concluídos</button></div>
         <div class="library-grid">
@@ -54,6 +57,7 @@
         </div>
         <div id="dynamicDownloads" class="library-grid dynamic-downloads"></div>
       </section>
+
       <section id="settings" class="view content-view">
         <div class="section-heading"><div><p class="eyebrow">PERSONALIZAÇÃO</p><h1>Definições</h1></div></div>
         <div class="settings-card card">
@@ -66,5 +70,6 @@
     </main>
     <div id="toast" class="toast" role="status"></div>
     <script src="app.js"></script>
+    <script src="liquid.js"></script>
   </body>
 </html>
