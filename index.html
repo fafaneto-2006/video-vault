@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07121f" />
+    <title>VideoVault — Transferências autorizadas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="VideoVault início"><span class="brand-mark">↓</span><span>Video<span>Vault</span></span></a>
+        <nav aria-label="Navegação principal">
+          <button class="nav-link active" data-view="home">Início</button>
+          <button class="nav-link" data-view="library">Biblioteca</button>
+          <button class="nav-link" data-view="settings">Definições</button>
+        </nav>
+        <button id="themeToggle" class="icon-button" aria-label="Alternar tema">◐</button>
+      </header>
+
+      <section id="home" class="view active hero">
+        <div class="hero-copy">
+          <p class="eyebrow">O seu arquivo, no seu ritmo</p>
+          <h1>Guarde os vídeos que tem autorização para transferir.</h1>
+          <p class="hero-text">Organize conteúdos próprios, públicos ou licenciados numa biblioteca privada, simples e elegante.</p>
+          <div class="legal-note"><span>✓</span> Use apenas conteúdos seus ou para os quais tem permissão.</div>
+        </div>
+        <div class="download-card card">
+          <div class="card-heading"><div><p class="card-kicker">NOVA TRANSFERÊNCIA</p><h2>Adicionar vídeo</h2></div><span class="round-icon">↧</span></div>
+          <form id="downloadForm">
+            <label for="videoUrl">Endereço do vídeo autorizado</label>
+            <div class="url-row"><span>⌁</span><input id="videoUrl" type="url" placeholder="https://…" required /></div>
+            <div class="quality-group">
+              <p>Qualidade preferida</p>
+              <div class="quality-options">
+                <label><input type="radio" name="quality" value="1080p" checked /><span>1080p</span></label>
+                <label><input type="radio" name="quality" value="720p" /><span>720p</span></label>
+                <label><input type="radio" name="quality" value="Áudio" /><span>Áudio</span></label>
+              </div>
+            </div>
+            <button class="primary-button" type="submit">Iniciar transferência <span>→</span></button>
+          </form>
+          <p class="form-hint">Ao continuar, confirma que tem os direitos necessários.</p>
+        </div>
+      </section>
+
+      <section id="library" class="view content-view">
+        <div class="section-heading"><div><p class="eyebrow">A SUA COLEÇÃO</p><h1>Biblioteca</h1></div><button id="clearCompleted" class="quiet-button">Limpar concluídos</button></div>
+        <div class="library-grid">
+          <article class="media-card featured"><div class="thumb beach"><span>▶</span></div><div class="media-details"><p class="media-meta">VÍDEO · 1080P</p><h3>Fins de tarde no oceano</h3><p>12:34 · 75 MB · Concluído</p></div><button class="more-button" aria-label="Mais opções">•••</button></article>
+          <article class="media-card"><div class="thumb city"><span>▶</span></div><div class="media-details"><p class="media-meta">VÍDEO · 720P</p><h3>Luzes da cidade</h3><p>04:12 · 42 MB · Concluído</p></div><button class="more-button" aria-label="Mais opções">•••</button></article>
+          <article class="media-card"><div class="thumb audio"><span>♫</span></div><div class="media-details"><p class="media-meta">ÁUDIO · MP3</p><h3>Sons para trabalhar</h3><p>38:20 · 8,5 MB · Concluído</p></div><button class="more-button" aria-label="Mais opções">•••</button></article>
+        </div>
+        <div id="dynamicDownloads" class="library-grid dynamic-downloads"></div>
+      </section>
+
+      <section id="settings" class="view content-view">
+        <div class="section-heading"><div><p class="eyebrow">PERSONALIZAÇÃO</p><h1>Definições</h1></div></div>
+        <div class="settings-card card">
+          <div class="setting"><div><h3>Qualidade padrão</h3><p>Usada em novas transferências</p></div><select id="defaultQuality"><option>1080p</option><option>720p</option><option>Áudio</option></select></div>
+          <div class="setting"><div><h3>Notificações</h3><p>Avisar quando uma transferência terminar</p></div><label class="switch"><input type="checkbox" checked /><span></span></label></div>
+          <div class="setting"><div><h3>Tema escuro</h3><p>Reduzir a luminosidade da interface</p></div><label class="switch"><input id="darkSwitch" type="checkbox" /><span></span></label></div>
+          <div class="setting"><div><h3>Pasta de destino</h3><p>Downloads / VideoVault</p></div><button class="quiet-button">Alterar</button></div>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
