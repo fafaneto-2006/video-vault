@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#07121f" />
     <title>VideoVault — Transferências autorizadas</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="overrides.css" />
   </head>
   <body>
     <main class="app-shell">
@@ -18,7 +19,6 @@
         </nav>
         <button id="themeToggle" class="icon-button" aria-label="Alternar tema">◐</button>
       </header>
-
       <section id="home" class="view active hero">
         <div class="hero-copy">
           <p class="eyebrow">O seu arquivo, no seu ritmo</p>
@@ -35,6 +35,7 @@
               <p>Qualidade preferida</p>
               <div class="quality-options">
                 <label><input type="radio" name="quality" value="1080p" checked /><span>1080p</span></label>
+                <label><input type="radio" name="quality" value="Máxima disponível" /><span>Máxima</span></label>
                 <label><input type="radio" name="quality" value="720p" /><span>720p</span></label>
                 <label><input type="radio" name="quality" value="Áudio" /><span>Áudio</span></label>
               </div>
@@ -44,7 +45,6 @@
           <p class="form-hint">Ao continuar, confirma que tem os direitos necessários.</p>
         </div>
       </section>
-
       <section id="library" class="view content-view">
         <div class="section-heading"><div><p class="eyebrow">A SUA COLEÇÃO</p><h1>Biblioteca</h1></div><button id="clearCompleted" class="quiet-button">Limpar concluídos</button></div>
         <div class="library-grid">
@@ -54,14 +54,13 @@
         </div>
         <div id="dynamicDownloads" class="library-grid dynamic-downloads"></div>
       </section>
-
       <section id="settings" class="view content-view">
         <div class="section-heading"><div><p class="eyebrow">PERSONALIZAÇÃO</p><h1>Definições</h1></div></div>
         <div class="settings-card card">
-          <div class="setting"><div><h3>Qualidade padrão</h3><p>Usada em novas transferências</p></div><select id="defaultQuality"><option>1080p</option><option>720p</option><option>Áudio</option></select></div>
+          <div class="setting"><div><h3>Qualidade padrão</h3><p>Usada em novas transferências</p></div><select id="defaultQuality"><option>Máxima disponível</option><option>1080p</option><option>720p</option><option>Áudio</option></select></div>
           <div class="setting"><div><h3>Notificações</h3><p>Avisar quando uma transferência terminar</p></div><label class="switch"><input type="checkbox" checked /><span></span></label></div>
           <div class="setting"><div><h3>Tema escuro</h3><p>Reduzir a luminosidade da interface</p></div><label class="switch"><input id="darkSwitch" type="checkbox" /><span></span></label></div>
-          <div class="setting"><div><h3>Pasta de destino</h3><p>Downloads / VideoVault</p></div><button class="quiet-button">Alterar</button></div>
+          <div class="setting"><div><h3>Guardar no dispositivo</h3><p>As transferências são enviadas para a pasta de Downloads do navegador.</p></div><span class="local-badge">Local</span></div>
         </div>
       </section>
     </main>
